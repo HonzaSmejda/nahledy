@@ -111,7 +111,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka)
 /* Ceník: dvě úrovně vedle sebe, na mobilu ceny pod názvem. */
 .cenik { max-width: 760px; }
 .cenik__hlava { display: none; }
-.cenik__skupina { margin: 40px 0 4px; font: 600 1.4rem/1.2 var(--pismo-nadpisy); }
+.cenik__skupina { border-bottom: 1px solid rgba(0,0,0,.12); }
+.cenik__skupina:first-of-type { border-top: 1px solid rgba(0,0,0,.12); }
+.cenik__souhrn { display: flex; align-items: baseline; gap: 16px; padding: 20px 0; cursor: pointer; list-style: none; }
+.cenik__souhrn::-webkit-details-marker { display: none; }
+.cenik__nazev { flex: 1; font: 600 1.35rem/1.2 var(--pismo-nadpisy); }
+.cenik__od { color: var(--text-tlumeny); white-space: nowrap; }
+.cenik__souhrn::after { content: "+"; width: 32px; height: 32px; flex: none; align-self: center; display: grid; place-items: center; border-radius: 50%; background: var(--barva-tlacitka); color: var(--barva-na-tlacitku); font-weight: 700; transition: transform .2s; }
+.cenik__skupina[open] .cenik__souhrn::after { transform: rotate(45deg); }
+.cenik__skupina .cenik__seznam { padding-bottom: 12px; }
+.cenik__skupina .cenik__radek:last-child { border-bottom: 0; }
 .cenik__popis { margin: 0 0 4px; color: var(--text-tlumeny); font-size: .95rem; }
 .cenik__seznam { margin: 0; }
 .cenik__radek { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,.1); }
@@ -120,7 +129,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka)
 .cenik__uroven { display: block; font-size: .8rem; color: var(--text-tlumeny); }
 .cenik__storno { margin: 32px 0 0; padding: 18px 20px; border-radius: var(--zaobleni); background: #f3e6da; font-size: .95rem; }
 @media (min-width: 700px) {
-  .cenik__hlava { display: grid; grid-template-columns: 1fr 9rem 9rem; gap: 16px; position: sticky; top: 64px; padding: 12px 0; background: var(--pozadi); font-weight: 700; text-align: right; line-height: 1.2; }
+  .cenik__hlava { display: grid; grid-template-columns: 1fr 9rem 9rem; gap: 16px; padding: 12px 0 12px; padding-right: 0; font-weight: 700; text-align: right; line-height: 1.2; }
   .cenik__hlava small { font-weight: 400; color: var(--text-tlumeny); }
   .cenik__radek { grid-template-columns: 1fr 9rem 9rem; align-items: baseline; }
   .cenik__radek dt { grid-column: 1; }
