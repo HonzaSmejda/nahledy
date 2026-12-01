@@ -1,0 +1,131 @@
+/* Beauty Mystery: mobil napřed, třídy podle BEM. Vzhled podle designovy-smer.md, varianta C. */
+:root {
+  --barva-znacky: #5B3854;      /* švestková z popisků na Instagramu */
+  --barva-tlacitka: #E9A03B;    /* zlatooranžová z loga */
+  --barva-na-tlacitku: #2a1f27;
+  --pozadi: #FBF5EF;            /* lomená broskvová bílá podle stěn salonu */
+  --pozadi-tmave: #5B3854;
+  --text: #2a1f27;
+  --text-tlumeny: #6d5f66;
+  --text-na-tmavem: #fbf3f8;
+  --zaobleni: 24px;
+  --pismo-nadpisy: "Fraunces", Georgia, serif;
+  --pismo-text: "Manrope", system-ui, sans-serif;
+  --obal: 1120px;
+  --mezera-sekce: clamp(64px, 12vw, 128px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--pozadi); color: var(--text); font: 400 1.0625rem/1.6 var(--pismo-text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka); outline-offset: 3px; }
+.obal { width: min(100% - 40px, var(--obal)); margin-inline: auto; }
+
+.tlacitko {
+  display: inline-block; padding: 16px 32px; border-radius: 999px;
+  border: 2px solid var(--barva-tlacitka);
+  font: 700 1rem/1 var(--pismo-text); text-decoration: none; cursor: pointer;
+}
+.tlacitko--hlavni { background: var(--barva-tlacitka); color: var(--barva-na-tlacitku); }
+.tlacitko--hlavni:hover { background: #f0b257; }
+
+/* Hlavička: na úvodu tmavá, splývá s úvodní obrazovkou. */
+.hlavicka { position: sticky; top: 0; z-index: 10; background: var(--barva-znacky); color: var(--text-na-tmavem); }
+.hlavicka__obal { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.hlavicka__logo { display: flex; align-items: center; gap: 10px; font: 600 1.2rem var(--pismo-nadpisy); text-decoration: none; }
+.hlavicka__kolecko { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F6C978, var(--barva-tlacitka) 70%); }
+.hlavicka__menu-tlacitko { background: none; border: 0; color: inherit; font: 600 1rem var(--pismo-text); padding: 8px 0; cursor: pointer; }
+.menu { display: none; position: absolute; inset: 64px 0 auto; flex-direction: column; gap: 4px; padding: 16px 20px 24px; background: var(--barva-znacky); }
+.menu--otevrene { display: flex; }
+.menu__odkaz { padding: 12px 0; text-decoration: none; font-weight: 500; }
+.menu__tlacitko { margin-top: 8px; text-align: center; }
+@media (min-width: 900px) {
+  .hlavicka__menu-tlacitko { display: none; }
+  .menu { display: flex; position: static; flex-direction: row; align-items: center; gap: 28px; padding: 0; }
+  .menu__tlacitko { margin: 0; }
+}
+
+/* Úvod: obrovské číslo výdrže, zlaté kolečko jako logo (jediný kreativní prvek). */
+.uvod { position: relative; overflow: hidden; background: var(--barva-znacky); color: var(--text-na-tmavem); padding: 32px 0 56px; }
+.uvod__kolo {
+  position: absolute; right: -90px; top: 24px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #F6C978, var(--barva-tlacitka) 70%);
+}
+.uvod__obal { position: relative; }
+.uvod__nadpis { margin: 24px 0 0; font: 600 clamp(5rem, 24vw, 10rem)/.9 var(--pismo-nadpisy); letter-spacing: -.03em; }
+.uvod__podnadpis { display: block; margin-top: 12px; font-size: clamp(1.8rem, 7.5vw, 3rem); font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+.uvod__veta { margin: 22px 0 28px; max-width: 32ch; font-size: 1.125rem; opacity: .88; }
+.cisla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; }
+.cisla__polozka { margin: 0; padding: 18px; border-radius: var(--zaobleni); background: rgba(255,255,255,.08); font-size: .9rem; line-height: 1.4; }
+.cisla__cislo { display: block; margin-bottom: 6px; font: 600 clamp(1.6rem, 7vw, 2.4rem)/1 var(--pismo-nadpisy); color: var(--barva-tlacitka); }
+.uvod__fotka { margin-top: 12px; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--zaobleni); }
+@media (min-width: 900px) {
+  .uvod { padding: 64px 0 96px; }
+  .uvod__kolo { right: auto; left: 40%; top: 40px; width: 340px; height: 340px; }
+  .uvod__obal { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; align-items: end; }
+  .uvod__obal > * { grid-column: 1; justify-self: start; }
+  .uvod__obal > .cisla { justify-self: stretch; }
+  .uvod__fotka { grid-column: 2; grid-row: 1 / span 4; justify-self: stretch; margin: 0; aspect-ratio: 4 / 5; }
+  .cisla { max-width: 480px; }
+}
+
+/* Sekce: střídání světlé a švestkové. */
+.sekce { padding-block: var(--mezera-sekce); }
+.sekce--tmava { background: var(--pozadi-tmave); color: var(--text-na-tmavem); }
+.sekce__nadpis { margin: 0 0 20px; font: 600 clamp(2.1rem, 8vw, 3.5rem)/1.05 var(--pismo-nadpisy); letter-spacing: -.02em; text-wrap: balance; }
+.sekce__text { max-width: 52ch; margin: 0 0 32px; font-size: 1.15rem; }
+.sekce__poznamka { margin: 24px 0 0; color: var(--text-tlumeny); }
+.sekce--tmava .sekce__poznamka { color: inherit; opacity: .8; }
+
+.sluzby { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(0,0,0,.1); }
+.sluzby__polozka { display: grid; gap: 2px; padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,.1); }
+.sluzby__nazev { font: 600 1.35rem/1.2 var(--pismo-nadpisy); }
+.sluzby__popis { color: var(--text-tlumeny); }
+@media (min-width: 900px) { .sluzby__polozka { grid-template-columns: 2fr 3fr; align-items: baseline; } }
+
+.dvojice { display: grid; gap: 32px; align-items: center; }
+.dvojice__fotka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--zaobleni); }
+.dvojice__fotka--siroka { aspect-ratio: 10 / 7; }
+@media (min-width: 900px) {
+  .dvojice { grid-template-columns: 5fr 6fr; gap: 64px; }
+  .dvojice--obracene { grid-template-columns: 6fr 5fr; }
+  .dvojice--obracene .dvojice__fotka { order: 2; }
+}
+
+.galerie { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.galerie__fotka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--zaobleni); }
+@media (min-width: 900px) { .galerie { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+
+.rezervace { text-align: center; }
+.rezervace .sekce__text { margin-inline: auto; }
+
+.kontakt__radek { margin: 0 0 10px; font-size: 1.2rem; }
+
+.paticka { padding-block: 32px; font-size: .9rem; color: var(--text-tlumeny); }
+.paticka__obal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.paticka p { margin: 0; }
+
+/* Ceník: dvě úrovně vedle sebe, na mobilu ceny pod názvem. */
+.cenik { max-width: 760px; }
+.cenik__hlava { display: none; }
+.cenik__skupina { margin: 40px 0 4px; font: 600 1.4rem/1.2 var(--pismo-nadpisy); }
+.cenik__popis { margin: 0 0 4px; color: var(--text-tlumeny); font-size: .95rem; }
+.cenik__seznam { margin: 0; }
+.cenik__radek { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,.1); }
+.cenik__radek dt { grid-column: 1 / -1; font-weight: 600; }
+.cenik__radek dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cenik__uroven { display: block; font-size: .8rem; color: var(--text-tlumeny); }
+.cenik__storno { margin: 32px 0 0; padding: 18px 20px; border-radius: var(--zaobleni); background: #f3e6da; font-size: .95rem; }
+@media (min-width: 700px) {
+  .cenik__hlava { display: grid; grid-template-columns: 1fr 9rem 9rem; gap: 16px; position: sticky; top: 64px; padding: 12px 0; background: var(--pozadi); font-weight: 700; text-align: right; line-height: 1.2; }
+  .cenik__hlava small { font-weight: 400; color: var(--text-tlumeny); }
+  .cenik__radek { grid-template-columns: 1fr 9rem 9rem; align-items: baseline; }
+  .cenik__radek dt { grid-column: 1; }
+  .cenik__radek dd { text-align: right; }
+  .cenik__uroven { display: none; }
+}
+.oteviraci-doba { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; margin: 28px 0 0; font-size: 1.1rem; }
+.oteviraci-doba dd { margin: 0; }
