@@ -127,3 +127,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka)
   .cenik__radek dd { text-align: right; }
   .cenik__uroven { display: none; }
 }
+.oteviraci-doba { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; margin: 28px 0 0; font-size: 1.1rem; }
+.oteviraci-doba dd { margin: 0; }
