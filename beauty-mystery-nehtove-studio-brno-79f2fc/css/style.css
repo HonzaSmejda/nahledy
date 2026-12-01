@@ -18,7 +18,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--pozadi); color: var(--text); font: 400 1.0625rem/1.6 var(--pismo-text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: var(--pozadi); color: var(--text); font: 500 1.0625rem/1.6 var(--pismo-text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka); outline-offset: 3px; }
