@@ -1,0 +1,157 @@
+/* EvNails: ukázkový web. Mobil napřed, třídy podle BEM.
+   Designový směr: višňová z gel laku, chladná růžová papírová bílá, vzorník barev jako kreativní prvek. */
+
+:root {
+  --barva-znacky: #A01642;      /* višňová */
+  --barva-tlacitka: #A01642;
+  --barva-na-tlacitku: #ffffff;
+  --pozadi: #F7F1F3;            /* chladná růžová bílá */
+  --pozadi-tmave: #3A0F1E;      /* vínová */
+  --text: #241318;
+  --text-tlumeny: #6B5660;
+  --text-na-tmavem: #F7EAEE;
+  --zaobleni: 20px;
+  --pismo-nadpisy: "Bricolage Grotesque", system-ui, sans-serif;
+  --pismo-text: "Figtree", system-ui, sans-serif;
+  --obal: 1120px;
+  --mezera-sekce: clamp(64px, 11vw, 120px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font: 500 1.0625rem/1.6 var(--pismo-text);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka); outline-offset: 3px; }
+.sekce--tmava a:focus-visible { outline-color: #F2B8C8; }
+
+.obal { width: min(100% - 32px, var(--obal)); margin-inline: auto; }
+
+.tlacitko {
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--barva-tlacitka);
+  font: 700 1rem/1 var(--pismo-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.tlacitko--hlavni { background: var(--barva-tlacitka); color: var(--barva-na-tlacitku); }
+.tlacitko--hlavni:hover { background: #87103A; border-color: #87103A; }
+
+/* Hlavička */
+.hlavicka { position: sticky; top: 0; z-index: 10; background: var(--pozadi); border-bottom: 1px solid rgba(36, 19, 24, .08); }
+.hlavicka__obal { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.hlavicka__logo { font: 800 1.5rem/1 var(--pismo-nadpisy); letter-spacing: -.02em; text-decoration: none; color: var(--barva-znacky); }
+.hlavicka__menu-tlacitko { background: none; border: 0; font: 700 1rem var(--pismo-text); color: var(--text); padding: 8px 0; cursor: pointer; }
+.menu {
+  display: none; position: absolute; inset: 64px 0 auto;
+  flex-direction: column; gap: 4px; padding: 16px;
+  background: var(--pozadi); border-bottom: 1px solid rgba(36, 19, 24, .08);
+}
+.menu--otevrene { display: flex; }
+.menu__odkaz { padding: 12px 0; text-decoration: none; font-weight: 600; }
+.menu__tlacitko { margin-top: 8px; text-align: center; }
+@media (min-width: 900px) {
+  .hlavicka__menu-tlacitko { display: none; }
+  .menu { display: flex; position: static; flex-direction: row; align-items: center; gap: 28px; padding: 0; border: 0; background: none; }
+  .menu__tlacitko { margin: 0; }
+}
+
+/* Úvod: text vlevo, fotka vpravo, přes spodní hranu fotky vzorník barev jako ve studiu. */
+.uvod { padding: 40px 0 var(--mezera-sekce); }
+.uvod__obal { display: grid; gap: 40px; align-items: center; }
+.uvod__nadpis {
+  margin: 0 0 20px;
+  font: 800 clamp(3rem, 13vw, 6.5rem)/.92 var(--pismo-nadpisy);
+  letter-spacing: -.035em;
+  color: var(--barva-znacky);
+}
+.uvod__veta { margin: 0 0 28px; max-width: 30ch; font-size: 1.1875rem; color: var(--text-tlumeny); }
+.dukazy { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.dukazy__polozka { color: var(--text-tlumeny); }
+.dukazy__polozka strong { display: block; font: 800 1.75rem/1.1 var(--pismo-nadpisy); color: var(--text); }
+.uvod__obraz { position: relative; padding-bottom: 36px; }
+.uvod__fotka { width: 100%; aspect-ratio: 9 / 11; object-fit: cover; border-radius: var(--zaobleni); }
+.vzornik {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  list-style: none; margin: 0; padding: 12px 16px;
+  display: flex; gap: 8px;
+  background: #fff; border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(58, 15, 30, .18);
+}
+.vzornik__tip {
+  width: 26px; height: 40px;
+  background: var(--b);
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .08), inset 4px 4px 0 rgba(255, 255, 255, .35);
+}
+.vzornik__tip--trpytky {
+  background:
+    radial-gradient(circle at 30% 30%, #fff 1.5px, transparent 2px) 0 0 / 8px 8px,
+    radial-gradient(circle at 70% 60%, #8E8A96 1.5px, transparent 2px) 0 0 / 9px 9px,
+    var(--b);
+}
+@media (min-width: 900px) {
+  .uvod { padding-top: 64px; }
+  .uvod__obal { grid-template-columns: 1.1fr .9fr; gap: 64px; }
+  .vzornik { left: -48px; transform: none; padding: 14px 20px; gap: 10px; }
+  .vzornik__tip { width: 32px; height: 48px; }
+}
+
+/* Sekce */
+.sekce { padding: var(--mezera-sekce) 0; }
+.sekce--tmava { background: var(--pozadi-tmave); color: var(--text-na-tmavem); }
+.sekce__nadpis { margin: 0 0 16px; font: 800 clamp(2.25rem, 7vw, 3.75rem)/1 var(--pismo-nadpisy); letter-spacing: -.03em; }
+.sekce__text { margin: 0 0 28px; max-width: 46ch; font-size: 1.125rem; color: var(--text-tlumeny); }
+.sekce--tmava .sekce__text { color: #E3C9D1; }
+.sekce__poznamka { margin: 28px 0 0; font-weight: 700; }
+
+.dvojice { display: grid; gap: 40px; align-items: center; }
+.dvojice__fotka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--zaobleni); }
+.dvojice__fotka--siroka { aspect-ratio: 10 / 7; }
+@media (min-width: 900px) {
+  .dvojice { grid-template-columns: 1fr 1fr; gap: 72px; }
+  .dvojice--obracene > :first-child { order: 2; }
+}
+
+/* Služby: seznam jako na ceníku v salonu, bez cen (ty doplní studio). */
+.sluzby { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(36, 19, 24, .14); }
+.sluzby__polozka {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px;
+  padding: 16px 0; border-bottom: 1px solid rgba(36, 19, 24, .14);
+}
+.sluzby__nazev { font: 700 1.3125rem/1.2 var(--pismo-nadpisy); }
+.sluzby__popis { color: var(--text-tlumeny); }
+
+/* Galerie: na mobilu posun do strany, na počítači čtyři vedle sebe. */
+.galerie { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.galerie__fotka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--zaobleni); scroll-snap-align: start; }
+@media (min-width: 900px) { .galerie { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; } }
+
+/* Hodnocení: čísla pod sebou jako žebříček, žádné karty. */
+.hodnoceni { margin: 32px 0 0; display: grid; gap: 0; }
+.hodnoceni__polozka { display: grid; gap: 4px; padding: 24px 0; border-top: 1px solid rgba(36, 19, 24, .14); }
+.hodnoceni__cislo { white-space: nowrap; font: 800 clamp(2.5rem, 9vw, 4.25rem)/1 var(--pismo-nadpisy); letter-spacing: -.03em; color: var(--barva-znacky); }
+.hodnoceni dd { margin: 0; max-width: 40ch; color: var(--text-tlumeny); font-size: 1.125rem; }
+@media (min-width: 900px) {
+  .hodnoceni__polozka { grid-template-columns: 420px 1fr; align-items: baseline; gap: 32px; }
+}
+
+.objednani .tlacitko--hlavni { background: #fff; color: var(--barva-znacky); border-color: #fff; font-size: 1.25rem; }
+.objednani .tlacitko--hlavni:hover { background: #F7EAEE; }
+
+/* Kontakt */
+.kontakt__radek { margin: 0 0 14px; font-size: 1.25rem; font-weight: 600; }
+.kontakt__radek a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.kontakt__pozn { font-size: 1rem; font-weight: 500; color: var(--text-tlumeny); }
+
+.paticka { padding: 32px 0; background: var(--pozadi-tmave); color: #CDB0BA; font-size: .9375rem; }
+.paticka p { margin: 0; }

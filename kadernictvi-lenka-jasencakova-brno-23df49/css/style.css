@@ -1,0 +1,146 @@
+/* Kadeřnictví Lenka Jasenčáková: ukázkový web. Mobil napřed, třídy podle BEM.
+   Designový směr: hluboká zelená a medová, módní Bodoni, pramen balayage (přechod tmavá → medová) jako kreativní prvek. */
+
+:root {
+  --barva-znacky: #24443A;      /* hluboká zelená */
+  --barva-tlacitka: #24443A;
+  --barva-na-tlacitku: #ffffff;
+  --medova: #D6A85E;            /* světlý konec pramene, tlačítko na tmavém */
+  --pozadi: #EEF0EB;            /* chladná kamenná */
+  --pozadi-tmave: #1E3831;
+  --text: #1C2420;
+  --text-tlumeny: #56615B;
+  --text-na-tmavem: #EEF2EE;
+  --zaobleni: 4px;
+  --pismo-nadpisy: "Bodoni Moda", Georgia, serif;
+  --pismo-text: "Karla", system-ui, sans-serif;
+  --obal: 1120px;
+  --mezera-sekce: clamp(64px, 11vw, 120px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font: 500 1.0625rem/1.65 var(--pismo-text);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka); outline-offset: 3px; }
+.sekce--tmava a:focus-visible { outline-color: var(--medova); }
+
+.obal { width: min(100% - 32px, var(--obal)); margin-inline: auto; }
+
+.tlacitko {
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--barva-tlacitka);
+  font: 700 1rem/1 var(--pismo-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.tlacitko--hlavni { background: var(--barva-tlacitka); color: var(--barva-na-tlacitku); }
+.tlacitko--hlavni:hover { background: #18302A; border-color: #18302A; }
+
+/* Hlavička */
+.hlavicka { position: sticky; top: 0; z-index: 10; background: var(--pozadi); border-bottom: 1px solid rgba(28, 36, 32, .1); }
+.hlavicka__obal { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.hlavicka__logo { font: 600 1.25rem/1.1 var(--pismo-nadpisy); text-decoration: none; color: var(--barva-znacky); }
+.hlavicka__obor { display: block; font: 600 .8125rem/1.2 var(--pismo-text); letter-spacing: .04em; color: var(--text-tlumeny); }
+.hlavicka__menu-tlacitko { background: none; border: 0; font: 700 1rem var(--pismo-text); color: var(--text); padding: 8px 0; cursor: pointer; }
+.menu {
+  display: none; position: absolute; inset: 64px 0 auto;
+  flex-direction: column; gap: 4px; padding: 16px;
+  background: var(--pozadi); border-bottom: 1px solid rgba(28, 36, 32, .1);
+}
+.menu--otevrene { display: flex; }
+.menu__odkaz { padding: 12px 0; text-decoration: none; font-weight: 600; }
+.menu__tlacitko { margin-top: 8px; text-align: center; }
+@media (min-width: 900px) {
+  .hlavicka__menu-tlacitko { display: none; }
+  .menu { display: flex; position: static; flex-direction: row; align-items: center; gap: 28px; padding: 0; border: 0; background: none; }
+  .menu__tlacitko { margin: 0; }
+}
+
+/* Pramen: přechod barvy vlasů od tmavých kořínků k medovým konečkům. Jediný přechod na webu. */
+.pramen {
+  width: 22px; border-radius: 999px;
+  background: linear-gradient(180deg, #2B1D16 0%, #4A3224 30%, #8C6239 62%, #D6A85E 88%, #EBCB93 100%);
+}
+.pramen--vodorovny { width: 100%; max-width: 360px; height: 14px; background: linear-gradient(90deg, #2B1D16 0%, #4A3224 30%, #8C6239 62%, #D6A85E 88%, #EBCB93 100%); }
+
+/* Úvod */
+.uvod { padding: 40px 0 var(--mezera-sekce); }
+.uvod__obal { display: grid; gap: 40px; align-items: center; }
+.uvod__nadpis {
+  margin: 0 0 20px;
+  font: 600 clamp(3rem, 12.5vw, 6.25rem)/.98 var(--pismo-nadpisy);
+  letter-spacing: -.02em;
+  color: var(--barva-znacky);
+  max-width: 9ch;
+}
+.uvod__veta { margin: 0 0 28px; max-width: 32ch; font-size: 1.1875rem; color: var(--text-tlumeny); }
+.dukazy { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; }
+.dukazy__polozka { color: var(--text-tlumeny); }
+.dukazy__polozka strong { display: block; font: 600 2rem/1.1 var(--pismo-nadpisy); color: var(--text); }
+.uvod__obraz { display: grid; grid-template-columns: 22px 1fr; gap: 14px; }
+.uvod__fotka { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--zaobleni); }
+@media (min-width: 900px) {
+  .uvod { padding-top: 64px; }
+  .uvod__obal { grid-template-columns: 1.15fr .85fr; gap: 64px; }
+  .uvod__obraz { grid-template-columns: 28px 1fr; gap: 18px; }
+  .uvod__obraz .pramen { width: 28px; }
+}
+
+/* Sekce */
+.sekce { padding: var(--mezera-sekce) 0; }
+.sekce--tmava { background: var(--pozadi-tmave); color: var(--text-na-tmavem); }
+.sekce__nadpis { margin: 0 0 16px; font: 600 clamp(2.25rem, 7vw, 3.75rem)/1.02 var(--pismo-nadpisy); letter-spacing: -.015em; }
+.sekce__text { margin: 0 0 28px; max-width: 46ch; font-size: 1.125rem; color: var(--text-tlumeny); }
+.sekce--tmava .sekce__text { color: #C3D0C9; }
+.sekce__poznamka { margin: 28px 0 0; font-weight: 700; }
+
+.dvojice { display: grid; gap: 40px; align-items: center; }
+.dvojice__fotka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--zaobleni); }
+.dvojice__fotka--siroka { aspect-ratio: 10 / 7; }
+@media (min-width: 900px) {
+  .dvojice { grid-template-columns: 1fr 1fr; gap: 72px; }
+  .dvojice--obracene > :first-child { order: 2; }
+}
+
+/* Služby: velké řádky přes celou šířku jako tabule v salonu. */
+.sluzby { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid rgba(28, 36, 32, .16); }
+.sluzby__polozka {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px;
+  padding: 20px 0; border-bottom: 1px solid rgba(28, 36, 32, .16);
+}
+.sluzby__nazev { font: 600 clamp(1.5rem, 5vw, 2.25rem)/1.15 var(--pismo-nadpisy); }
+.sluzby__popis { color: var(--text-tlumeny); }
+
+/* Hodnocení */
+.hodnoceni { margin: 8px 0 0; }
+.hodnoceni__polozka { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(28, 36, 32, .16); }
+.hodnoceni__cislo { font: 600 2.5rem/1 var(--pismo-nadpisy); color: var(--barva-znacky); }
+.hodnoceni dd { margin: 0; color: var(--text-tlumeny); }
+
+/* Galerie */
+.galerie { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.galerie__fotka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--zaobleni); scroll-snap-align: start; }
+@media (min-width: 900px) { .galerie { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; } }
+
+/* Kontakt */
+.kontakt { display: grid; gap: 40px; }
+@media (min-width: 900px) { .kontakt { grid-template-columns: 1fr 1fr; gap: 72px; align-items: end; } }
+.kontakt__radek { margin: 0 0 14px; font-size: 1.1875rem; font-weight: 600; }
+.kontakt__radek a { text-underline-offset: 4px; }
+.oteviraci-doba { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 24px; margin: 24px 0 0; }
+.oteviraci-doba dt { color: var(--text-tlumeny); }
+.oteviraci-doba dd { margin: 0; font-weight: 700; }
+
+.paticka { padding: 32px 0; background: var(--pozadi-tmave); color: #A9BAB2; font-size: .9375rem; }
+.paticka p { margin: 0; }
