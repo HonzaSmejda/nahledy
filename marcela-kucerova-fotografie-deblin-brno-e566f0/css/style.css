@@ -1,0 +1,136 @@
+/* Marcela Kučerová fotografie: ukázkový web. Mobil napřed, třídy podle BEM.
+   Designový směr: neutrální papír a grafit (barvu nesou fotky), šalvějová jako jediná barva, kontaktní arch filmu jako kreativní prvek. */
+
+:root {
+  --barva-znacky: #5E6E55;      /* šalvějová */
+  --barva-tlacitka: #5E6E55;
+  --barva-na-tlacitku: #ffffff;
+  --pozadi: #F3F3F0;
+  --pozadi-svetle: #E5E7E0;
+  --pozadi-tmave: #262823;
+  --text: #22231F;
+  --text-tlumeny: #5A5C55;
+  --text-na-tmavem: #EEEFEA;
+  --zaobleni: 2px;
+  --pismo-nadpisy: "Cormorant Garamond", Georgia, serif;
+  --pismo-text: "Jost", system-ui, sans-serif;
+  --obal: 1120px;
+  --mezera-sekce: clamp(64px, 11vw, 128px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font: 500 1.0625rem/1.65 var(--pismo-text);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka); outline-offset: 3px; }
+.sekce--tmava a:focus-visible { outline-color: #C9D3BF; }
+
+.obal { width: min(100% - 32px, var(--obal)); margin-inline: auto; }
+
+.tlacitko {
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--barva-tlacitka);
+  font: 500 1rem/1 var(--pismo-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.tlacitko--hlavni { background: var(--barva-tlacitka); color: var(--barva-na-tlacitku); }
+.tlacitko--hlavni:hover { background: #4D5B45; border-color: #4D5B45; }
+
+/* Hlavička */
+.hlavicka { position: sticky; top: 0; z-index: 10; background: var(--pozadi); border-bottom: 1px solid rgba(34, 35, 31, .1); }
+.hlavicka__obal { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.hlavicka__logo { font: italic 600 1.5rem/1 var(--pismo-nadpisy); text-decoration: none; }
+.hlavicka__menu-tlacitko { background: none; border: 0; font: 500 1rem var(--pismo-text); color: var(--text); padding: 8px 0; cursor: pointer; }
+.menu {
+  display: none; position: absolute; inset: 64px 0 auto;
+  flex-direction: column; gap: 4px; padding: 16px;
+  background: var(--pozadi); border-bottom: 1px solid rgba(34, 35, 31, .1);
+}
+.menu--otevrene { display: flex; }
+.menu__odkaz { padding: 12px 0; text-decoration: none; font-weight: 500; }
+.menu__tlacitko { margin-top: 8px; text-align: center; }
+@media (min-width: 900px) {
+  .hlavicka__menu-tlacitko { display: none; }
+  .menu { display: flex; position: static; flex-direction: row; align-items: center; gap: 28px; padding: 0; border: 0; background: none; }
+  .menu__tlacitko { margin: 0; }
+}
+
+/* Úvod: velký kurzivní nadpis, pod ním fotka přes celou šířku. */
+.uvod { padding-top: 48px; }
+.uvod__text { padding-bottom: 40px; }
+.uvod__nadpis {
+  margin: 0 0 16px;
+  font: italic 500 clamp(3.25rem, 14vw, 8.5rem)/.9 var(--pismo-nadpisy);
+  letter-spacing: -.02em;
+}
+.uvod__veta { margin: 0 0 28px; max-width: 34ch; font-size: 1.1875rem; color: var(--text-tlumeny); }
+.uvod__fotka { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 900px) {
+  .uvod { padding-top: 72px; }
+  .uvod__text { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; column-gap: 64px; padding-bottom: 56px; }
+  .uvod__nadpis { grid-row: span 2; margin: 0; }
+  .uvod__veta { margin-bottom: 20px; }
+  .uvod__text .tlacitko { justify-self: start; }
+  .uvod__fotka { aspect-ratio: 16 / 8; }
+}
+
+/* Sekce */
+.sekce { padding: var(--mezera-sekce) 0; }
+.sekce--tmava { background: var(--pozadi-tmave); color: var(--text-na-tmavem); }
+.sekce--svetla { background: var(--pozadi-svetle); }
+.sekce__nadpis { margin: 0 0 16px; font: 500 clamp(2.5rem, 8vw, 4.25rem)/1 var(--pismo-nadpisy); }
+.sekce__text { margin: 0 0 28px; max-width: 44ch; font-size: 1.125rem; color: var(--text-tlumeny); }
+.sekce--tmava .sekce__text { color: #BFC2B8; }
+.sekce__poznamka { margin: 24px 0 0; font-weight: 500; }
+
+/* Kontaktní arch: pás filmu s perforací, snímky očíslované jako na negativu. */
+.arch {
+  --perforace: repeating-linear-gradient(90deg, transparent 0 10px, #F3F3F0 10px 22px, transparent 22px 34px);
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 420px); gap: 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  margin-top: 16px; padding: 32px 16px 50px;
+  background:
+    var(--perforace) top 10px left 0 / 100% 12px no-repeat,
+    var(--perforace) bottom 8px left 0 / 100% 12px no-repeat,
+    #141512;
+}
+.arch__snimek { position: relative; scroll-snap-align: start; }
+.arch__snimek img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--zaobleni); }
+.arch__cislo { position: absolute; left: 6px; bottom: -21px; font: 500 .875rem/1 var(--pismo-text); color: #C9D3BF; }
+@media (min-width: 900px) { .arch { padding-inline: max(16px, calc((100% - var(--obal)) / 2)); } }
+
+/* Postup: skutečné pořadí kroků, proto čísla. */
+.postup { list-style: none; margin: 24px 0 0; padding: 0; counter-reset: krok; display: grid; gap: 0; }
+.postup__krok { counter-increment: krok; display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; padding: 24px 0; border-top: 1px solid rgba(34, 35, 31, .15); }
+.postup__krok::before { content: counter(krok); grid-row: span 2; font: italic 500 2.75rem/1 var(--pismo-nadpisy); color: var(--barva-znacky); }
+.postup__nazev { font: 600 1.75rem/1.15 var(--pismo-nadpisy); }
+.postup__text { color: var(--text-tlumeny); max-width: 44ch; }
+@media (min-width: 900px) {
+  .postup { grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .postup__krok { grid-template-columns: 1fr; border-top-width: 2px; }
+  .postup__krok::before { grid-row: auto; margin-bottom: 12px; }
+}
+
+.dvojice { display: grid; gap: 40px; align-items: center; }
+.dvojice__fotka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--zaobleni); }
+@media (min-width: 900px) { .dvojice { grid-template-columns: 5fr 7fr; gap: 72px; } }
+
+.termin__obal { text-align: center; }
+.termin .sekce__text { margin-inline: auto; }
+.termin .tlacitko--hlavni { font-size: 1.25rem; }
+.termin__site { display: flex; justify-content: center; gap: 24px; margin: 32px 0 0; font-weight: 500; }
+
+.paticka { padding: 32px 0; background: var(--pozadi-tmave); color: #A3A69C; font-size: .9375rem; border-top: 1px solid rgba(255, 255, 255, .08); }
+.paticka p { margin: 0; }
