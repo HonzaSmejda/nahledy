@@ -107,3 +107,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka)
 .paticka { padding-block: 32px; font-size: .9rem; color: var(--text-tlumeny); }
 .paticka__obal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .paticka p { margin: 0; }
+
+/* Ceník: dvě úrovně vedle sebe, na mobilu ceny pod názvem. */
+.cenik { max-width: 760px; }
+.cenik__hlava { display: none; }
+.cenik__skupina { margin: 40px 0 4px; font: 600 1.4rem/1.2 var(--pismo-nadpisy); }
+.cenik__popis { margin: 0 0 4px; color: var(--text-tlumeny); font-size: .95rem; }
+.cenik__seznam { margin: 0; }
+.cenik__radek { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,.1); }
+.cenik__radek dt { grid-column: 1 / -1; font-weight: 600; }
+.cenik__radek dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cenik__uroven { display: block; font-size: .8rem; color: var(--text-tlumeny); }
+.cenik__storno { margin: 32px 0 0; padding: 18px 20px; border-radius: var(--zaobleni); background: #f3e6da; font-size: .95rem; }
+@media (min-width: 700px) {
+  .cenik__hlava { display: grid; grid-template-columns: 1fr 9rem 9rem; gap: 16px; position: sticky; top: 64px; padding: 12px 0; background: var(--pozadi); font-weight: 700; text-align: right; line-height: 1.2; }
+  .cenik__hlava small { font-weight: 400; color: var(--text-tlumeny); }
+  .cenik__radek { grid-template-columns: 1fr 9rem 9rem; align-items: baseline; }
+  .cenik__radek dt { grid-column: 1; }
+  .cenik__radek dd { text-align: right; }
+  .cenik__uroven { display: none; }
+}
