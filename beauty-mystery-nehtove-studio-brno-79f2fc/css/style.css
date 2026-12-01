@@ -117,10 +117,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--barva-tlacitka)
 .cenik__souhrn::-webkit-details-marker { display: none; }
 .cenik__nazev { flex: 1; font: 600 1.35rem/1.2 var(--pismo-nadpisy); }
 .cenik__od { color: var(--text-tlumeny); white-space: nowrap; }
-.cenik__souhrn::after { content: "+"; width: 32px; height: 32px; flex: none; align-self: center; display: grid; place-items: center; border-radius: 50%; background: var(--barva-tlacitka); color: var(--barva-na-tlacitku); font-weight: 700; transition: transform .2s; }
-.cenik__skupina[open] .cenik__souhrn::after { transform: rotate(45deg); }
+.cenik__souhrn::after {
+  content: ""; width: 32px; height: 32px; flex: none; align-self: center; border-radius: 50%;
+  background: var(--barva-tlacitka) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%232a1f27' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+  transition: transform .2s;
+}
+.cenik__skupina[open] .cenik__souhrn::after { transform: rotate(180deg); }
+.cenik__skupina { transition: background-color .2s; }
+.cenik__skupina[open] { background: #f3e6da; border-radius: var(--zaobleni); margin-inline: -16px; padding-inline: 16px; border-bottom-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .cenik__souhrn::after, .cenik__skupina { transition: none; } }
 .cenik__skupina .cenik__seznam { padding-bottom: 12px; }
 .cenik__skupina .cenik__radek:last-child { border-bottom: 0; }
+.cenik__skupina[open] .cenik__radek { border-bottom-color: rgba(0,0,0,.08); }
 .cenik__popis { margin: 0 0 4px; color: var(--text-tlumeny); font-size: .95rem; }
 .cenik__seznam { margin: 0; }
 .cenik__radek { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,.1); }
