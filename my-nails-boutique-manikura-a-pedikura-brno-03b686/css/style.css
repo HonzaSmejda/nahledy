@@ -1,0 +1,109 @@
+/* My Nails Boutique: ukázkový web (4. 12. 2026). Mobil napřed, třídy podle BEM. */
+
+:root {
+  --znacka: #3B2A22; --akcent: #A8505B; --tlacitko: #3B2A22; --na-tlacitku: #FFF8F2;
+  --pozadi: #F4ECE3; --tmave: #2E211B; --na-tmavem: #F6EDE4; --na-tmavem-tlumeny: #CDBDB0;
+  --text: #2A1F1A; --tlumeny: #6B5A50; --linka: rgba(42,31,26,.16); --otevrene: #EBDDCF;
+  --zaobleni: 18px; --obal: 1120px; --mezera: clamp(64px, 11vw, 120px);
+  --pismo-nadpisy: "Manrope", system-ui, sans-serif; --pismo-text: "Manrope", system-ui, sans-serif;
+  --nadpis-pismo: 800 1rem/1.04 var(--pismo-nadpisy); --logo-pismo: 800 1.25rem/1.1 var(--pismo-nadpisy);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--pozadi); color: var(--text); font: 500 1.0625rem/1.65 var(--pismo-text); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--akcent); outline-offset: 3px; }
+.obal { width: min(100% - 32px, var(--obal)); margin-inline: auto; }
+.tlacitko { display: inline-block; padding: 15px 28px; border-radius: 999px; border: 2px solid var(--tlacitko); font: 700 1rem/1 var(--pismo-text); text-decoration: none; cursor: pointer; text-align: center; }
+.tlacitko--hlavni { background: var(--tlacitko); color: var(--na-tlacitku); }
+.tlacitko--hlavni:hover { filter: brightness(.92); }
+.tlacitko--obrys { background: transparent; color: inherit; border-color: currentColor; }
+.hlavicka { position: sticky; top: 0; z-index: 10; background: var(--pozadi); border-bottom: 1px solid var(--linka); }
+.hlavicka__obal { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.hlavicka__logo { font: var(--logo-pismo); text-decoration: none; color: var(--znacka); }
+.hlavicka__obor { display: block; font: 600 .8125rem/1.2 var(--pismo-text); letter-spacing: .04em; color: var(--tlumeny); }
+.hlavicka__menu-tlacitko { background: none; border: 0; font: 700 1rem var(--pismo-text); color: var(--text); padding: 8px 0; cursor: pointer; }
+.menu { display: none; position: absolute; inset: 64px 0 auto; flex-direction: column; gap: 4px; padding: 16px; background: var(--pozadi); border-bottom: 1px solid var(--linka); }
+.menu--otevrene { display: flex; }
+.menu__odkaz { padding: 12px 0; text-decoration: none; font-weight: 600; }
+.menu__tlacitko { margin-top: 8px; }
+@media (min-width: 900px) {
+  .hlavicka__menu-tlacitko { display: none; }
+  .menu { display: flex; position: static; flex-direction: row; align-items: center; gap: 28px; padding: 0; border: 0; background: none; }
+  .menu__tlacitko { margin: 0; }
+}
+.sekce { padding: var(--mezera) 0; }
+.sekce--tmava { background: var(--tmave); color: var(--na-tmavem); }
+.sekce__nadpis { margin: 0 0 16px; font: var(--nadpis-pismo); font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: 1.04; letter-spacing: -.015em; }
+.sekce__text { margin: 0 0 28px; max-width: 46ch; font-size: 1.125rem; color: var(--tlumeny); }
+.sekce--tmava .sekce__text { color: var(--na-tmavem-tlumeny); }
+.sekce__poznamka { margin: 28px 0 0; font-weight: 700; }
+.dvojice { display: grid; gap: 40px; align-items: center; }
+.dvojice__fotka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--zaobleni); }
+.dvojice__fotka--siroka { aspect-ratio: 10 / 7; }
+@media (min-width: 900px) { .dvojice { grid-template-columns: 1fr 1fr; gap: 72px; } .dvojice--obracene > :first-child { order: 2; } }
+.galerie { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.galerie__fotka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--zaobleni); scroll-snap-align: start; }
+@media (min-width: 900px) { .galerie { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; } }
+.hodnoceni { margin: 8px 0 0; }
+.hodnoceni__polozka { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--linka); }
+.hodnoceni__cislo { font: var(--nadpis-pismo); font-size: 2.5rem; line-height: 1; color: var(--akcent); }
+.sekce--tmava .hodnoceni__polozka { border-color: rgba(255,255,255,.18); }
+.hodnoceni dd { margin: 0; color: var(--tlumeny); }
+.sekce--tmava .hodnoceni dd { color: var(--na-tmavem-tlumeny); }
+.cenik { margin: 8px 0 0; border-top: 1px solid var(--linka); }
+.cenik__skupina { border-bottom: 1px solid var(--linka); border-radius: var(--zaobleni); }
+.cenik__skupina[open] { background: var(--otevrene); }
+.cenik__hlava { display: flex; align-items: center; gap: 16px; padding: 20px 12px; cursor: pointer; list-style: none; }
+.cenik__hlava::-webkit-details-marker { display: none; }
+.cenik__nazev { flex: 1; font: var(--nadpis-pismo); font-size: clamp(1.375rem, 4.5vw, 1.875rem); line-height: 1.15; }
+.cenik__od { font-weight: 700; white-space: nowrap; color: var(--tlumeny); }
+.cenik__sipka { width: 12px; height: 12px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .2s; flex: none; }
+.cenik__skupina[open] .cenik__sipka { transform: rotate(-135deg) translateY(-3px); }
+.cenik__polozky { list-style: none; margin: 0; padding: 0 12px 16px; }
+.cenik__polozka { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px dashed var(--linka); }
+.cenik__polozka span:last-child { font-weight: 700; white-space: nowrap; }
+.cenik__delka { display: block; font-size: .9375rem; color: var(--tlumeny); }
+.kontakt { display: grid; gap: 40px; }
+@media (min-width: 900px) { .kontakt { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; } }
+.kontakt__radek { margin: 0 0 14px; font-size: 1.1875rem; font-weight: 600; }
+.kontakt__radek a { text-underline-offset: 4px; }
+.oteviraci-doba { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 24px; margin: 24px 0 0; }
+.oteviraci-doba dt { color: var(--tlumeny); }
+.oteviraci-doba dd { margin: 0; font-weight: 700; }
+.sekce--tmava .oteviraci-doba dt { color: var(--na-tmavem-tlumeny); }
+.paticka { padding: 32px 0; background: var(--tmave); color: var(--na-tmavem-tlumeny); font-size: .9375rem; }
+.paticka p { margin: 0; }
+
+/* Kreativní prvek: dvě studia jako dvě „vizitky“ vedle sebe, každá s vlastní adresou, hodinami a telefonem. */
+.uvod { padding: 40px 0 var(--mezera); }
+.uvod__nadpis { margin: 0 0 18px; font: 800 clamp(2.9rem, 12vw, 6rem)/.96 var(--pismo-nadpisy); letter-spacing: -.035em; color: var(--znacka); max-width: 10ch; }
+.uvod__nadpis em { font-style: normal; color: var(--akcent); }
+.uvod__veta { margin: 0 0 32px; max-width: 34ch; font-size: 1.1875rem; color: var(--tlumeny); }
+.uvod__mrizka { display: grid; gap: 40px; }
+.uvod__fotka { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--zaobleni); }
+.uvod__spodek { grid-column: 1 / -1; }
+.studia { display: grid; gap: 14px; }
+.studio { position: relative; padding: 22px 22px 22px 26px; background: #FFF9F3; border-radius: var(--zaobleni); border: 1px solid var(--linka); }
+.studio::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 6px; border-radius: 0 6px 6px 0; background: var(--akcent); }
+.studio--rajhrad::before { background: var(--znacka); }
+.studio__misto { margin: 0 0 4px; font: 800 1.5rem/1.1 var(--pismo-nadpisy); }
+.studio__adresa { margin: 0 0 10px; color: var(--tlumeny); }
+.studio__hodiny { margin: 0 0 16px; font-weight: 700; }
+.studio .tlacitko { width: 100%; }
+.dukaz { margin: 28px 0 0; color: var(--tlumeny); }
+.dukaz strong { font: 800 2rem/1 var(--pismo-nadpisy); color: var(--text); margin-right: 6px; }
+@media (min-width: 900px) {
+  .uvod { padding-top: 64px; }
+  .uvod__mrizka { grid-template-columns: 1fr 1fr; gap: 48px 64px; align-items: end; }
+  .uvod__fotka { aspect-ratio: 16 / 7; }
+  .studia { grid-template-columns: 1fr 1fr; }
+}
+.sluzby { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--linka); }
+.sluzby__polozka { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--linka); }
+.sluzby__nazev { font: 800 clamp(1.375rem, 4.5vw, 2rem)/1.15 var(--pismo-nadpisy); }
+.sluzby__popis { color: var(--tlumeny); }
+.vyhody { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.vyhody li { padding: 10px 18px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.35); font-weight: 600; }
