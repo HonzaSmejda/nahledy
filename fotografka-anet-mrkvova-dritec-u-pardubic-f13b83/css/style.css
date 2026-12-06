@@ -90,3 +90,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .souhrn__polozka{display:grid;gap:2px;padding-left:14px;border-left:6px solid var(--znacka)}
 .souhrn__polozka--ne{border-left-color:#bbb;color:var(--tlumeny)}
 .souhrn__polozka b{font:700 1.2rem var(--rozcestnik);letter-spacing:.03em;text-transform:uppercase}
+
+.rozcestnik--system{margin:28px 0}
+.rozcestnik--system a{color:var(--znacka);font-weight:700}

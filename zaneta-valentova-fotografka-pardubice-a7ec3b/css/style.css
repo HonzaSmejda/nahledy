@@ -95,3 +95,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .souhrn__polozka b{font:700 1.1rem var(--nadpisy)}
 .souhrn__polozka--ne b{text-decoration:line-through;text-decoration-color:var(--zalozka)}
 .souhrn__pozn{margin-top:8px}
+
+.postup--system{margin:28px 0}
+.postup--system a{display:block;margin-top:4px;color:var(--inkoust);font-weight:600}
+.souhrn__pozn a{color:var(--inkoust);font-weight:600}
+.souhrn__diar .diar__mesic{padding-right:44px}.souhrn__polozka b{padding-right:8px}
