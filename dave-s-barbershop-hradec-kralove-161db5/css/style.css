@@ -1,0 +1,63 @@
+/* společný základ hlavičky a menu (vzhled doplňuje koncept) */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.obal{width:min(100% - 40px,1080px);margin-inline:auto}
+.hlavicka{position:sticky;top:0;z-index:10}
+.hlavicka__obal{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.hlavicka__menu-tlacitko{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:8px 0}
+.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:4px;padding:12px 20px 20px}
+.menu--otevrene{display:flex}
+.menu a{text-decoration:none;padding:10px 0}
+@media (min-width:860px){.hlavicka__menu-tlacitko{display:none}.menu{display:flex;position:static;flex-direction:row;gap:26px;padding:0;background:none!important;border:0!important}.menu a{padding:6px 0}}
+.skryte{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:root{--smalt:#F4EFE3;--cervena:#B5231F;--modra:#1F3B73;--cerna:#16161A;--plech:#C9C2B2;--roh:12px}
+body{background:var(--cerna);color:var(--smalt);font:500 1.0625rem/1.6 Archivo,system-ui,sans-serif}
+.hlavicka{background:var(--cerna);border-bottom:2px solid #2a2a30}
+.hlavicka__logo{font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:15px}
+.hlavicka__menu-tlacitko{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+.menu{background:var(--cerna);border-bottom:2px solid #2a2a30;font-weight:700}
+.menu__tlacitko{color:var(--cervena)}
+.tlacitko{display:inline-block;background:var(--cervena);color:var(--smalt);font-family:'Alfa Slab One',serif;font-size:19px;text-transform:uppercase;padding:14px 22px;border-radius:var(--roh);text-decoration:none;box-shadow:inset 0 0 0 3px var(--cervena),inset 0 0 0 5px var(--smalt)}
+.cedule{position:relative;background:var(--smalt);color:var(--modra);border-radius:var(--roh);padding:24px 22px 20px;box-shadow:inset 0 0 0 4px var(--smalt),inset 0 0 0 7px var(--modra),0 10px 0 #0006}
+.nyt{position:absolute;width:9px;height:9px;border-radius:50%;background:#A39C8C;box-shadow:inset -2px -2px 0 #7d776a}
+.nyt:nth-child(1){top:12px;left:12px}.nyt:nth-child(2){top:12px;right:12px}.nyt:nth-child(3){bottom:12px;left:12px}.nyt:nth-child(4){bottom:12px;right:12px}
+.cedule__nadtitul{margin:0;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cervena);text-align:center}
+.cedule__nadpis{margin:8px 0 0;font:400 clamp(44px,12vw,76px)/.95 'Alfa Slab One',serif;text-align:center;text-transform:uppercase}
+.cedule__nadpis--mensi{font-size:clamp(26px,7vw,40px);line-height:1.05}
+.pruh{height:8px;margin:14px 0 10px;background:repeating-linear-gradient(90deg,var(--cervena) 0 18px,var(--smalt) 18px 24px,var(--modra) 24px 42px,var(--smalt) 42px 48px)}
+.cedule__adresa{margin:0;text-align:center;font-weight:700;font-size:15px;color:var(--cerna)}
+.uvod{padding:26px 0 56px}
+.uvod__obal{display:grid;grid-template-columns:1fr 34px;gap:16px 16px}
+.sloup{width:34px;border-radius:17px;border:4px solid var(--plech);background:repeating-linear-gradient(-35deg,var(--smalt) 0 14px,var(--cervena) 14px 28px,var(--smalt) 28px 42px,var(--modra) 42px 56px);background-size:100% 112px;animation:tocit 4s linear infinite}
+@keyframes tocit{to{background-position:0 112px}}
+@media (prefers-reduced-motion:reduce){.sloup{animation:none}}
+.uvod__text{grid-column:1/-1;margin-top:14px}
+.uvod__veta{font-size:19px;line-height:1.45;max-width:30ch;margin:0 0 20px}
+.sekce{padding:clamp(56px,10vw,110px) 0;background:var(--smalt);color:var(--cerna)}
+.sekce--tmava{background:var(--cerna);color:var(--smalt)}
+.nadpis{margin:0;font:400 clamp(32px,8vw,52px)/1 'Alfa Slab One',serif;text-transform:uppercase;color:var(--modra)}
+.nadpis--svetly{color:var(--smalt)}
+.podnadpis{margin:10px 0 28px;color:#4a4740}
+.cedulky{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cedulka{position:relative;background:#fff;border-radius:var(--roh);padding:18px 16px 16px;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--cerna),0 5px 0 #0002}
+.cedulka b{font:400 21px/1.1 'Alfa Slab One',serif;text-transform:uppercase}
+.cedulka span{font-size:15px;color:#4a4740}
+.cedulka .cedulka__cislo{font-weight:800;font-size:12px;letter-spacing:.12em;color:#8a8478}
+.cedulka--modra{background:var(--modra);color:var(--smalt);box-shadow:inset 0 0 0 3px var(--modra),inset 0 0 0 5px var(--smalt),0 5px 0 #0002}
+.cedulka--cervena{background:var(--cervena);color:var(--smalt);box-shadow:inset 0 0 0 3px var(--cervena),inset 0 0 0 5px var(--smalt),0 5px 0 #0002}
+.cedulka--modra span,.cedulka--cervena span{color:#efe7d6}
+.fotky{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.fotka{aspect-ratio:4/5;border-radius:var(--roh);border:3px dashed #6d6a63;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:16px;color:#d9d1bf}
+.fotka--velka{grid-column:1/-1;aspect-ratio:16/10}
+.odkaz-ig{display:inline-block;margin-top:22px;font-weight:700;color:var(--smalt)}
+.kde{display:grid;gap:26px}
+.kde__text p{margin:0 0 10px;font-size:18px}
+.kde__telefon a{font:400 34px/1 'Alfa Slab One',serif;color:var(--modra);text-decoration:none}
+.paticka{padding:26px 0;font-size:14px;color:#bdb6a5}
+.paticka__obal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (min-width:860px){.uvod__obal{grid-template-columns:minmax(0,560px) 40px 1fr;align-items:center;gap:30px}.sloup{height:340px}.uvod__text{grid-column:auto;margin:0}.kde{grid-template-columns:1fr 1fr;align-items:center}.fotky{grid-template-columns:2fr 1fr 1fr}.fotka--velka{grid-column:auto;aspect-ratio:auto}}
+@media (max-width:859px){.sloup{height:auto}}

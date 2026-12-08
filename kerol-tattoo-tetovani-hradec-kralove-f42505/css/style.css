@@ -1,0 +1,56 @@
+/* společný základ hlavičky a menu (vzhled doplňuje koncept) */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.obal{width:min(100% - 40px,1080px);margin-inline:auto}
+.hlavicka{position:sticky;top:0;z-index:10}
+.hlavicka__obal{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.hlavicka__menu-tlacitko{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:8px 0}
+.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:4px;padding:12px 20px 20px}
+.menu--otevrene{display:flex}
+.menu a{text-decoration:none;padding:10px 0}
+@media (min-width:860px){.hlavicka__menu-tlacitko{display:none}.menu{display:flex;position:static;flex-direction:row;gap:26px;padding:0;background:none!important;border:0!important}.menu a{padding:6px 0}}
+.skryte{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:root{--papir:#FAFAF7;--inkoust:#0E0E0E;--seda:#6F6F6A;--rudy:#B3261E}
+body{position:relative;background:var(--papir);color:var(--inkoust);font:500 1.0625rem/1.6 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:hidden}
+.linka{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.linka path{fill:none;stroke:var(--inkoust);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:.85}
+main,.paticka{position:relative;z-index:1}
+.hlavicka{background:var(--papir);border-bottom:1.5px solid var(--inkoust)}
+.hlavicka__logo{font-weight:800;text-decoration:none}
+.hlavicka__menu-tlacitko{font-weight:800}
+.menu{background:var(--papir);border-bottom:1.5px solid var(--inkoust);font-weight:800}
+.menu__tlacitko{color:var(--rudy)}
+h1{margin:8px 0 0;font-weight:800;font-size:clamp(52px,14vw,104px);line-height:.92;letter-spacing:-.03em}
+h2{margin:0;font-weight:800;font-size:clamp(36px,9vw,64px);line-height:.95;letter-spacing:-.02em}
+.kdo{margin:0;font-size:14px;color:var(--seda)}
+.tlacitko{display:inline-block;border:2px solid var(--inkoust);background:var(--papir);color:var(--inkoust);font-weight:800;font-size:16px;padding:13px 22px;border-radius:40px;text-decoration:none}
+.tlacitko--plne{background:var(--inkoust);color:var(--papir)}
+.uvod{padding:30px 0 70px}
+.uvod__obal{display:grid;gap:30px}
+.ram{background:var(--papir);border:1.5px solid var(--inkoust);display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:16px;font-weight:800;font-size:15px;aspect-ratio:4/5}
+.ram--oblouk{border-radius:200px 200px 0 0;max-width:300px;justify-self:end;width:70%}
+.uvod__veta{font-size:19px;line-height:1.45;max-width:30ch;margin:16px 0 22px}
+.sekce{padding:clamp(56px,10vw,110px) 0}
+.prace{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.ram--vysoky{grid-row:span 2;aspect-ratio:auto}
+.odkaz{display:inline-block;margin-top:22px;font-weight:800}
+.o-mne{display:grid;gap:20px;background:var(--papir);padding:26px 0}
+.velky{font-size:clamp(22px,5vw,30px);line-height:1.3;font-weight:800;margin:0 0 14px;max-width:26ch}
+.sekce--cerna{background:var(--inkoust);color:var(--papir)}
+.recenze{display:grid;gap:14px}
+.recenze__cislo{margin:0;font-weight:800;font-size:clamp(80px,22vw,150px);line-height:1;letter-spacing:-.04em}
+.recenze__cislo::after{content:"";display:inline-block;width:.12em;height:.12em;border-radius:50%;background:var(--rudy);margin-left:.06em}
+.recenze__citat{margin:0;font-size:22px;line-height:1.35;max-width:30ch}
+.recenze__kdo{margin:10px 0 0;color:#b5b5ae;font-size:15px}
+.kde{display:grid;gap:26px;background:var(--papir)}
+.kde .velky{margin-top:18px}
+.hodiny{font-weight:800}
+.kde__tlacitka{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.paticka{padding:26px 0;font-size:14px;border-top:1.5px solid var(--inkoust);background:var(--papir)}
+.paticka__obal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (min-width:860px){.uvod__obal{grid-template-columns:1.5fr 1fr;align-items:end}.ram--oblouk{order:2;justify-self:center;width:100%}.prace{grid-template-columns:repeat(3,1fr)}.o-mne,.kde{grid-template-columns:1fr 1.4fr;align-items:end}.recenze{grid-template-columns:auto 1fr;align-items:center;gap:40px}}
+.uvod__text{background:var(--papir);padding:6px 0}.sekce h2{display:inline-block;background:var(--papir);padding-right:10px}.sekce--cerna h2{background:none}
