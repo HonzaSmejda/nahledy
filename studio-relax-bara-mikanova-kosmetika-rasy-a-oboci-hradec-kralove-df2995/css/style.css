@@ -1,0 +1,113 @@
+/* Studio Relax: kartotéka klientek */
+:root {
+  --karta: #FBF6EA;
+  --manila: #E8D5A9;
+  --inkoust: #1F4B53;
+  --zalozka: #D9777A;
+  --text: #24302F;
+  --nadpis: "Zilla Slab", Georgia, serif;
+  --telo: "Rethink Sans", system-ui, sans-serif;
+  --stroj: "Courier Prime", "Courier New", monospace;
+  --roh: 4px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; font-family: var(--telo); font-weight: 500; font-size: 1.0625rem; line-height: 1.6; color: var(--text); background: var(--karta); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2 { font-family: var(--nadpis); font-weight: 700; color: var(--inkoust); line-height: 1.05; margin: 0 0 .5em; }
+h2 { font-size: clamp(2rem, 6vw, 3rem); }
+.obal { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Hlavička */
+.hlavicka { position: sticky; top: 0; z-index: 20; background: var(--inkoust); color: var(--karta); }
+.hlavicka__obal { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 1rem; }
+.hlavicka__logo { font-family: var(--nadpis); font-weight: 700; font-size: 1.35rem; text-decoration: none; }
+.hlavicka__menu-tlacitko { font: 700 .95rem var(--stroj); letter-spacing: .08em; text-transform: uppercase; background: none; color: inherit; border: 1.5px solid currentColor; border-radius: var(--roh); padding: .45rem .8rem; cursor: pointer; }
+.menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--inkoust); padding: 1rem 1.25rem 1.5rem; flex-direction: column; gap: .9rem; }
+.menu--otevrene { display: flex; }
+.menu a { text-decoration: none; font-family: var(--stroj); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.menu__tlacitko { background: var(--zalozka); color: #fff; padding: .55rem 1rem; border-radius: var(--roh); align-self: flex-start; }
+@media (min-width: 760px) {
+  .hlavicka__menu-tlacitko { display: none; }
+  .menu { display: flex; position: static; flex-direction: row; align-items: center; padding: 0; gap: 1.6rem; background: none; }
+}
+
+/* Karta */
+.karta { position: relative; background: #fff; border-radius: var(--roh); padding: 2.4rem 1.4rem 1.6rem; box-shadow: 0 2px 0 var(--manila), 0 6px 0 #d8c290; background-image: repeating-linear-gradient(to bottom, transparent 0 39px, #e7e1d2 39px 40px); }
+.karta__zalozka { position: absolute; top: -1.15rem; left: 1rem; background: var(--zalozka); color: #fff; font: 700 .85rem var(--stroj); letter-spacing: .1em; text-transform: uppercase; padding: .4rem .9rem .7rem; border-radius: var(--roh) var(--roh) 0 0; }
+.razitko { position: absolute; right: .8rem; bottom: 1rem; background: rgba(255,255,255,.6); font: 700 1rem var(--stroj); color: var(--zalozka); border: 2px solid var(--zalozka); border-radius: 50%; width: 5.2rem; height: 5.2rem; display: grid; place-items: center; transform: rotate(-14deg); opacity: .85; letter-spacing: .12em; }
+
+/* Úvod */
+.uvod { background: var(--manila); padding: 3.2rem 0 3.4rem; }
+.uvod__obal { display: grid; gap: 2rem; align-items: center; }
+.karta__popisek { font: 700 .9rem var(--stroj); text-transform: uppercase; letter-spacing: .08em; color: var(--zalozka); margin: 0 0 .3rem; }
+.karta--uvod h1 { font-size: clamp(3rem, 13vw, 5.4rem); margin-bottom: .4em; }
+.pole { margin: 0; display: grid; gap: .1rem; }
+.karta--uvod { background-image: none; padding-bottom: 6.4rem; }
+.pole div { display: grid; grid-template-columns: 6.2rem 1fr; border-bottom: 1.5px solid #cfc6b2; padding: .45rem 0; }
+.pole dt { font: 700 .8rem var(--stroj); text-transform: uppercase; color: #6b6a62; align-self: center; }
+.pole dd { margin: 0; font: 700 1.05rem var(--stroj); color: var(--inkoust); }
+.uvod__veta { font-size: 1.25rem; margin: 0 0 1.4rem; color: var(--inkoust); }
+.tlacitko { display: inline-block; background: var(--inkoust); color: var(--karta); text-decoration: none; font: 700 1rem var(--stroj); text-transform: uppercase; letter-spacing: .06em; padding: 1rem 1.4rem; border-radius: var(--roh); box-shadow: 4px 4px 0 var(--zalozka); }
+.tlacitko:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--zalozka); }
+.tlacitko--obrys { background: transparent; color: var(--inkoust); border: 2px solid var(--inkoust); }
+@media (min-width: 860px) {
+  .karta--uvod { padding-bottom: 1.6rem; padding-right: 7rem; }
+  .karta--uvod h1 { white-space: nowrap; font-size: clamp(3rem, 5vw, 4.4rem); }
+  .uvod__veta { font-size: 1.5rem; }
+  .uvod { padding: 5rem 0; }
+  .uvod__obal { grid-template-columns: 1.15fr .85fr; gap: 3.5rem; }
+}
+
+/* Sekce */
+.sekce { padding: 4rem 0; }
+.sekce--manila { background: var(--manila); }
+.sekce--inkoust { background: var(--inkoust); }
+.sekce__uvod { margin: -.2rem 0 2.4rem; font-size: 1.1rem; }
+.pozn { font: 400 .9rem var(--stroj); margin-top: 1.6rem; }
+
+/* Kartotéka (podpisová sekce) */
+.kartoteka { display: grid; gap: 0; }
+.ks { position: relative; background: #fff; border-radius: var(--roh); margin-top: calc(var(--o) * 0px + 1.6rem); box-shadow: 0 3px 0 #d8c290; }
+.ks summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; }
+.ks summary::-webkit-details-marker { display: none; }
+.ks__zalozka { position: absolute; top: -1.3rem; left: calc(1rem + var(--o) * 3.6rem); background: var(--zalozka); color: #fff; font: 700 .85rem var(--stroj); letter-spacing: .08em; text-transform: uppercase; padding: .35rem .8rem .5rem; border-radius: var(--roh) var(--roh) 0 0; }
+.ks:nth-child(even) .ks__zalozka { background: var(--inkoust); }
+.ks__od { font-family: var(--nadpis); font-weight: 700; font-size: 1.5rem; color: var(--inkoust); }
+.sipka { margin-left: auto; width: .8rem; height: .8rem; border-right: 2.5px solid var(--inkoust); border-bottom: 2.5px solid var(--inkoust); transform: rotate(45deg); transition: transform .2s; margin-top: -.3rem; }
+.ks[open] { background: #fffdf6; }
+.ks[open] .sipka { transform: rotate(-135deg); margin-top: .3rem; }
+.ceny { list-style: none; margin: 0; padding: 0 1.2rem 1.2rem; }
+.ceny li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1.5px dashed #cfc6b2; }
+.ceny b { font-family: var(--stroj); white-space: nowrap; color: var(--inkoust); }
+@media (min-width: 760px) { .kartoteka { max-width: 760px; } }
+
+/* Fotky */
+.fotky { display: grid; gap: 1.6rem; margin-bottom: 1.6rem; }
+.foto { position: relative; margin: 0; background: #fff; padding: .8rem .8rem 1rem; border-radius: var(--roh); box-shadow: 0 3px 0 var(--manila); }
+.foto:nth-child(2) { transform: rotate(1.2deg); }
+.foto:nth-child(3) { transform: rotate(-1deg); }
+.foto__plocha { aspect-ratio: 4 / 3; background: repeating-linear-gradient(135deg, #efe6d2 0 12px, #e8dcc2 12px 24px); display: grid; place-items: center; text-align: center; padding: 1rem; font: 700 1.05rem var(--stroj); color: var(--inkoust); }
+.sponka { position: absolute; top: -.9rem; left: 1.4rem; width: 1rem; height: 2.6rem; border: 3px solid #9aa4a3; border-radius: 1rem; }
+.odkaz { font-family: var(--stroj); font-weight: 700; color: var(--inkoust); }
+@media (min-width: 760px) { .fotky { grid-template-columns: repeat(3, 1fr); } }
+
+/* Recenze */
+.karta--poznamka { max-width: 720px; }
+.hodnoceni { font-size: 1.1rem; margin: 0 0 1rem; }
+.hodnoceni b { font-family: var(--nadpis); font-size: 3.4rem; color: var(--zalozka); margin-right: .3rem; vertical-align: -.15em; }
+blockquote { margin: 0 0 .6rem; font: 700 1.15rem var(--stroj); color: var(--inkoust); }
+
+/* Kde */
+.kde { display: grid; gap: 2.6rem; }
+.adresa { font-family: var(--nadpis); font-weight: 600; font-size: 1.5rem; color: var(--inkoust); }
+.telefon a { font-family: var(--nadpis); font-weight: 700; font-size: 2.2rem; color: var(--inkoust); text-decoration: none; }
+.hodiny { margin: 0; }
+.hodiny div { display: flex; justify-content: space-between; border-bottom: 1.5px solid #cfc6b2; padding: .45rem 0; font-family: var(--stroj); }
+.hodiny dt { font-weight: 700; }
+.hodiny dd { margin: 0; }
+@media (min-width: 860px) { .kde { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+.paticka { background: var(--inkoust); color: var(--karta); padding: 2rem 0; font-size: .95rem; }
+.paticka p { margin: .3rem 0; }
