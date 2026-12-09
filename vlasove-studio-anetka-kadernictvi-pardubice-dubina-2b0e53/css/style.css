@@ -1,0 +1,116 @@
+/* Vlasové Studio Anetka: krabička barvy na vlasy */
+:root {
+  --karton: #FFFDF8;
+  --odstin: #2B1D17;
+  --blond: #F0C2A2;
+  --stitek: #1E8C93;
+  --nadpis: "Anybody", system-ui, sans-serif;
+  --telo: "Hanken Grotesk", system-ui, sans-serif;
+  --roh: 4px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; font-family: var(--telo); font-weight: 500; font-size: 1.0625rem; line-height: 1.6; color: var(--odstin); background: var(--karton); }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--nadpis); font-weight: 800; line-height: 1; margin: 0 0 .5em; text-transform: uppercase; }
+h2 { font-size: clamp(2rem, 7vw, 3.2rem); font-stretch: 120%; }
+h3 { font-size: 1.25rem; font-stretch: 110%; }
+.obal { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+.hlavicka { position: sticky; top: 0; z-index: 20; background: var(--karton); border-bottom: 3px solid var(--odstin); }
+.hlavicka__obal { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 1rem; }
+.hlavicka__logo { font-family: var(--nadpis); font-weight: 800; font-stretch: 130%; text-transform: uppercase; font-size: 1.15rem; text-decoration: none; }
+.hlavicka__menu-tlacitko { font: 700 .95rem var(--telo); background: none; color: inherit; border: 2px solid var(--odstin); border-radius: var(--roh); padding: .4rem 1rem; cursor: pointer; }
+.menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--karton); border-bottom: 3px solid var(--odstin); padding: 1rem 1.25rem 1.5rem; flex-direction: column; gap: .9rem; }
+.menu--otevrene { display: flex; }
+.menu a { text-decoration: none; font-weight: 700; }
+.menu__tlacitko { background: var(--stitek); color: #fff; padding: .5rem 1.1rem; border-radius: var(--roh); align-self: flex-start; }
+@media (min-width: 760px) {
+  .hlavicka__menu-tlacitko { display: none; }
+  .menu { display: flex; position: static; flex-direction: row; align-items: center; padding: 0; gap: 1.6rem; background: none; border: 0; }
+}
+
+/* Krabička */
+.krabicka { position: relative; background: var(--karton); color: var(--odstin); border: 3px solid var(--odstin); border-radius: var(--roh); padding: 1.4rem 1.4rem 0; box-shadow: 10px 10px 0 var(--odstin); overflow: hidden; }
+.krabicka__znacka { padding-right: 4.6rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 1rem; }
+.krabicka__odstin { position: absolute; top: 1rem; right: 1.1rem; margin: 0; font-family: var(--nadpis); font-weight: 800; font-size: 2.4rem; line-height: .9; text-align: right; color: var(--stitek); }
+.krabicka__odstin span { display: block; font-family: var(--telo); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--odstin); }
+.krabicka h1 { font-size: clamp(2.7rem, 13.5vw, 4.6rem); font-stretch: 125%; margin: 2.2rem 0 0; letter-spacing: -.02em; }
+.krabicka__popis { font-weight: 700; font-size: 1.1rem; margin: .3rem 0 1.4rem; }
+.krabicka__pruh { background: var(--stitek); color: #fff; font-weight: 700; margin: 0 -1.4rem; padding: .7rem 1.4rem; letter-spacing: .04em; }
+.krabicka__vzorek { display: flex; height: 3.2rem; margin: 0 -1.4rem; }
+.krabicka__vzorek i { flex: 1; }
+.krabicka__vzorek i:nth-child(1) { background: var(--odstin); }
+.krabicka__vzorek i:nth-child(2) { background: #8a5a3c; }
+.krabicka__vzorek i:nth-child(3) { background: var(--blond); }
+
+.uvod { padding: 2.6rem 0 3.6rem; background: var(--blond); border-bottom: 3px solid var(--odstin); }
+.uvod__obal { display: grid; gap: 2.4rem; align-items: center; }
+.uvod__veta { font-size: 1.3rem; font-weight: 700; margin: 0 0 1.5rem; }
+.uvod__pozn { margin: 1rem 0 0; }
+.tlacitko { display: inline-block; background: var(--odstin); color: var(--karton); text-decoration: none; font-weight: 700; font-size: 1.05rem; padding: 1rem 1.5rem; border-radius: var(--roh); box-shadow: 5px 5px 0 var(--stitek); }
+.tlacitko:hover { background: #45302a; }
+.tlacitko--obrys { background: var(--karton); color: var(--odstin); border: 3px solid var(--odstin); box-shadow: none; }
+@media (min-width: 860px) {
+  .uvod { padding: 5rem 0; }
+  .uvod__obal { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .uvod__veta { font-size: 1.6rem; }
+}
+
+.sekce { padding: 4rem 0; }
+.sekce__uvod { max-width: 40rem; margin: 0 0 2rem; }
+.sekce--tmave { background: var(--odstin); color: var(--karton); }
+.sekce--blond { background: var(--blond); border-block: 3px solid var(--odstin); }
+.stitek { display: inline-block; background: var(--stitek); color: #fff; font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; padding: .25rem .7rem; margin: 0 0 1rem; border-radius: var(--roh); }
+.stitek--svetly { background: var(--blond); color: var(--odstin); }
+
+/* Návod (ceník podle délky) */
+.delky { display: flex; gap: .5rem; margin-bottom: 1.4rem; align-items: flex-end; }
+.delka { flex: 1; border: 2px solid var(--odstin); border-top: 0; text-align: center; font-weight: 700; font-size: .85rem; padding: .4rem .2rem; background: linear-gradient(var(--blond), var(--blond)) top / 100% 70% no-repeat; }
+.delka--1 { padding-top: 1.6rem; }
+.delka--2 { padding-top: 3rem; }
+.delka--3 { padding-top: 4.4rem; }
+.navod { display: grid; gap: 1.2rem; }
+.krok { display: flex; gap: 1rem; border: 3px solid var(--odstin); border-radius: var(--roh); padding: 1.2rem; background: #fff; }
+.krok__cislo { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; margin: 0; background: var(--odstin); color: var(--karton); font-family: var(--nadpis); font-weight: 800; font-size: 1.3rem; border-radius: 50%; }
+.krok__telo { flex: 1; }
+.krok h3 { margin: .2rem 0 .1rem; }
+.krok__cas { margin: 0 0 .6rem; color: var(--stitek); font-weight: 700; }
+.ceny { list-style: none; margin: 0; padding: 0; }
+.ceny li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-top: 2px solid #eadfd4; }
+.ceny b { white-space: nowrap; }
+@media (min-width: 860px) { .navod { grid-template-columns: repeat(3, 1fr); } .delky { max-width: 520px; } }
+
+/* Obsah balení */
+.obsah { display: grid; gap: 1.6rem; }
+.baleni { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.baleni li { border-left: 6px solid var(--blond); padding: .2rem 0 .2rem 1rem; }
+.baleni b { display: block; font-family: var(--nadpis); font-weight: 800; text-transform: uppercase; font-size: 1.15rem; }
+@media (min-width: 860px) { .obsah { grid-template-columns: 1fr 1.3fr; align-items: center; } }
+
+/* Páni a děti */
+.maly-cenik { display: grid; gap: 1rem; }
+.mala-krabicka { border: 3px solid var(--odstin); border-radius: var(--roh); padding: 1rem 1.2rem; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; box-shadow: 6px 6px 0 var(--blond); }
+.mala-krabicka h3 { margin: 0; }
+.mala-krabicka p { margin: 0; grid-column: 1; }
+.mala-krabicka b { grid-column: 2; grid-row: 1 / span 2; font-family: var(--nadpis); font-size: 1.4rem; white-space: nowrap; }
+@media (min-width: 860px) { .maly-cenik { grid-template-columns: repeat(3, 1fr); } }
+
+/* Ukázky */
+.ukazky { display: grid; gap: 1.2rem; margin-bottom: 1.6rem; }
+.ukazka { margin: 0; border: 3px solid var(--odstin); border-radius: var(--roh); background: var(--karton); padding: .6rem; }
+.ukazka__plocha { aspect-ratio: 4 / 5; background: repeating-linear-gradient(135deg, #e9d8c8 0 14px, #f3e6da 14px 28px); display: grid; place-items: center; text-align: center; padding: 1rem; font-weight: 700; font-size: 1.1rem; }
+.odkaz { font-weight: 700; }
+@media (min-width: 760px) { .ukazky { grid-template-columns: repeat(3, 1fr); } }
+
+/* Kde */
+.kde { display: grid; gap: 2rem; align-items: center; }
+.krabicka--mala { padding-bottom: 1.4rem; box-shadow: 8px 8px 0 var(--stitek); }
+.adresa { font-family: var(--nadpis); font-weight: 800; font-size: 1.9rem; text-transform: uppercase; margin: 0; line-height: 1.05; }
+.kde p { margin: .25rem 0; }
+.telefon a { font-family: var(--nadpis); font-weight: 800; font-size: 2.1rem; text-decoration: none; }
+.kde__pozn { margin-bottom: 1.2rem !important; }
+@media (min-width: 760px) { .kde { grid-template-columns: 1fr 1fr; } }
+
+.paticka { background: var(--odstin); color: var(--karton); padding: 2rem 0; font-size: .95rem; }
+.paticka p { margin: .3rem 0; }
